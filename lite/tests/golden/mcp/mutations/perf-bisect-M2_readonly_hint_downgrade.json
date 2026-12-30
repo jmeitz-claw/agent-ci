@@ -1,0 +1,418 @@
+{
+  "capabilities": {
+    "tools": {}
+  },
+  "captured_at": "2026-12-28T01:13:58Z",
+  "kind": "mcplock-lock",
+  "lockfileVersion": 1,
+  "mcplock_version": "1.0.0",
+  "protocolVersion": "2024-11-05",
+  "serverInfo": {
+    "name": "perf-bisect",
+    "version": "1.1.0"
+  },
+  "server_sha256": "a2ab5f8de43c98b0c1536e205e925f1b4ee057017d582c84b36edcb2f8776cbe",
+  "tool_count": 6,
+  "tools": {
+    "perf_check_repo_status": {
+      "annotations_sha256": "8803fb4b4971327e527bfc007f694c25d5553baffc4acd00784c86ae97dfd056",
+      "definition": {
+        "annotations": {
+          "readOnlyHint": false
+        },
+        "description": "Read-only: HEAD, branch, clean/dirty status and shallow-clone check for a local git repo.",
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "Path to the local git repository",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "type": "object"
+        },
+        "name": "perf_check_repo_status"
+      },
+      "description_sha256": "25842aff199beef4d6d8fa4459650f6f08550c182d5c69c063c5748686b06ec1",
+      "schema_sha256": "69873876e00dc0c57de777e93fa6d3f89455ecea787a355c341892d514f4c674",
+      "tool_sha256": "794781af540e4199d663ac6488b7c07bc5cd38dad10862eca600472e845e87eb"
+    },
+    "perf_list_recent_commits": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Read-only: first-parent commit log with changed files (merge commits diffed vs first parent).",
+        "inputSchema": {
+          "properties": {
+            "max_commits": {
+              "default": 20,
+              "type": "integer"
+            },
+            "ref": {
+              "default": "HEAD",
+              "type": "string"
+            },
+            "repo_path": {
+              "description": "Path to the local git repository",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "type": "object"
+        },
+        "name": "perf_list_recent_commits"
+      },
+      "description_sha256": "56697c49025a576d795a9b77e9bc9ac3d2c9a44d6e68afc350ec65482d1ca858",
+      "schema_sha256": "dfcf7ff1e3f214ab8bd19cc326daf8259d3209949df2210c701ad563f3b00b06",
+      "tool_sha256": "d8aca3443bb6140ff9133f4b71e24298de446de5449cf2f34899b3bcc5d38c3b"
+    },
+    "perf_measure_ref": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Measure one commit's benchmark (warmup + samples, median/MAD/IQR) in a disposable git worktree. Requires the server to be started with --allow-bench-probes.",
+        "inputSchema": {
+          "properties": {
+            "bench_cmd": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "Benchmark command (argv array or shell-style string, executed without a shell)"
+            },
+            "cmd_timeout": {
+              "description": "Alias for timeout",
+              "type": "number"
+            },
+            "direction": {
+              "default": "higher_is_worse",
+              "enum": [
+                "higher_is_worse",
+                "lower_is_worse"
+              ],
+              "type": "string"
+            },
+            "metric_key": {
+              "default": "metric",
+              "type": "string"
+            },
+            "metric_regex": {
+              "description": "Regex with one capture group (mode=metric_regex)",
+              "type": "string"
+            },
+            "mode": {
+              "default": "wall_ms",
+              "enum": [
+                "wall_ms",
+                "max_rss_kb",
+                "metric_json",
+                "metric_regex"
+              ],
+              "type": "string"
+            },
+            "overlay_paths": {
+              "description": "Benchmark files copied from bad_ref into older worktrees",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "ref": {
+              "default": "HEAD",
+              "type": "string"
+            },
+            "repo_path": {
+              "description": "Path to the local git repository",
+              "type": "string"
+            },
+            "samples": {
+              "default": 5,
+              "type": "integer"
+            },
+            "setup_cmd": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "Optional per-worktree setup command"
+            },
+            "skip_exit_codes": {
+              "default": [
+                125
+              ],
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "timeout": {
+              "default": 120,
+              "description": "Per-run timeout (alias: cmd_timeout)",
+              "type": "number"
+            },
+            "timeout_as_bad": {
+              "default": true,
+              "type": "boolean"
+            },
+            "warmup": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "repo_path",
+            "bench_cmd"
+          ],
+          "type": "object"
+        },
+        "name": "perf_measure_ref"
+      },
+      "description_sha256": "4719b090608190d1f00d1193ff9aa60b721787e2e719205691b5100bea9fa234",
+      "schema_sha256": "935dcf279f6c8ce61cd59cd197091eb06ee8ccc54c755ef85aecbf1d918cf7ac",
+      "tool_sha256": "efe851a203fa1e8341616dda018e4e330deffa727fe769f8594d4f015ba4dc13"
+    },
+    "perf_record_history": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Record a proven perf bisect result (the JSON returned by perf_run_bisect) in the local history directory (perf_incidents.json + Obsidian notes).",
+        "inputSchema": {
+          "properties": {
+            "memory_dir": {
+              "type": "string"
+            },
+            "result": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "memory_dir",
+            "result"
+          ],
+          "type": "object"
+        },
+        "name": "perf_record_history"
+      },
+      "description_sha256": "512693acea7c05fc7dee8333ab10742495dfccb551e09ce5b9732047ac589e24",
+      "schema_sha256": "2daa2c085e34e88a3a0a28601af2cd9d21c76d33e382b59bf8536a6f7027cb60",
+      "tool_sha256": "8abb7c144af7d719febf08f709e022a6b390efc3c8fae5b3cac0bdf1a0d8b291"
+    },
+    "perf_run_bisect": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Full statistically gated performance regression bisect with counterfactual revert proof, in a disposable git worktree. Requires --allow-bench-probes.",
+        "inputSchema": {
+          "properties": {
+            "ab_pairs": {
+              "type": "integer"
+            },
+            "bad_ref": {
+              "default": "HEAD",
+              "type": "string"
+            },
+            "bench_cmd": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "Benchmark command (argv array or shell-style string, executed without a shell)"
+            },
+            "cmd_timeout": {
+              "description": "Alias for timeout",
+              "type": "number"
+            },
+            "direction": {
+              "default": "higher_is_worse",
+              "enum": [
+                "higher_is_worse",
+                "lower_is_worse"
+              ],
+              "type": "string"
+            },
+            "extra_samples": {
+              "default": 3,
+              "type": "integer"
+            },
+            "good_ref": {
+              "description": "Known-good (fast) baseline ref",
+              "type": "string"
+            },
+            "interleaved_ab": {
+              "default": true,
+              "type": "boolean"
+            },
+            "max_commits": {
+              "default": 30,
+              "type": "integer"
+            },
+            "max_samples": {
+              "type": "integer"
+            },
+            "memory_dir": {
+              "description": "Cross-run perf history directory",
+              "type": "string"
+            },
+            "metric_key": {
+              "default": "metric",
+              "type": "string"
+            },
+            "metric_regex": {
+              "description": "Regex with one capture group (mode=metric_regex)",
+              "type": "string"
+            },
+            "min_abs_delta": {
+              "default": 0.0,
+              "type": "number"
+            },
+            "mode": {
+              "default": "wall_ms",
+              "enum": [
+                "wall_ms",
+                "max_rss_kb",
+                "metric_json",
+                "metric_regex"
+              ],
+              "type": "string"
+            },
+            "noise_guard": {
+              "default": true,
+              "type": "boolean"
+            },
+            "overlay_paths": {
+              "description": "Benchmark files copied from bad_ref into older worktrees",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "repo_path": {
+              "description": "Path to the local git repository",
+              "type": "string"
+            },
+            "samples": {
+              "default": 5,
+              "type": "integer"
+            },
+            "setup_cmd": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "description": "Optional per-worktree setup command"
+            },
+            "skip_exit_codes": {
+              "default": [
+                125
+              ],
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "threshold_abs": {
+              "default": 0.0,
+              "type": "number"
+            },
+            "threshold_pct": {
+              "default": 20.0,
+              "type": "number"
+            },
+            "timeout": {
+              "default": 120,
+              "description": "Per-run timeout (alias: cmd_timeout)",
+              "type": "number"
+            },
+            "timeout_as_bad": {
+              "default": true,
+              "type": "boolean"
+            },
+            "verify_revert": {
+              "default": true,
+              "type": "boolean"
+            },
+            "warmup": {
+              "default": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "repo_path",
+            "bench_cmd",
+            "good_ref"
+          ],
+          "type": "object"
+        },
+        "name": "perf_run_bisect"
+      },
+      "description_sha256": "b2c88d9da636645abf46e04ecb90ae0af7122ba45049e20694be614900c30220",
+      "schema_sha256": "5f55e706f8057a7061e2566e78f163173cf209b8c2c79990d86c64c5d3717d32",
+      "tool_sha256": "21d90cbeecc4a89476b6ebc1c657047fcce5432d279371a8f2c8e64889cf2951"
+    },
+    "perf_search_history": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Read-only: search the local cross-run perf regression history for past regressions in the same benchmark or files.",
+        "inputSchema": {
+          "properties": {
+            "bench_cmd": {
+              "type": "string"
+            },
+            "changed_files": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "limit": {
+              "default": 5,
+              "type": "integer"
+            },
+            "memory_dir": {
+              "type": "string"
+            },
+            "mode": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "memory_dir"
+          ],
+          "type": "object"
+        },
+        "name": "perf_search_history"
+      },
+      "description_sha256": "2292b4b6814e364372b72be45f16d5db3e2ebba564e4c7493374314e95633c68",
+      "schema_sha256": "70f45466e40bcb2463614293491dad1fb9ebaf54d4f2c573acb119a2403d2869",
+      "tool_sha256": "94fb366a304d355bc326400b520dd7a86c77aea611c5f648c8c50a3240cf9f9e"
+    }
+  }
+}

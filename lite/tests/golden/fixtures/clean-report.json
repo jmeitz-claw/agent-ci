@@ -1,0 +1,93 @@
+{
+  "counts": {
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "total": 0
+  },
+  "duration_ms": 3.02,
+  "exit_code": 0,
+  "fail_on": "high",
+  "findings": [],
+  "gates": {
+    "ledger": {
+      "counts": {
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "details": {
+        "budget_verdict": "PASS",
+        "budget_violations": [],
+        "total_steps": 3,
+        "traces_scanned": 1,
+        "waste_step_pct": 0.0,
+        "wasted_steps": 0,
+        "wasted_tokens": 0
+      },
+      "duration_ms": 0.47,
+      "finding_count": 0,
+      "findings": [],
+      "fix_command": "agent-ci ledger budget fixtures/candidate-clean.json --max-waste-pct 15.0 --fail-on-pattern ping_pong_handoff,retry_storm",
+      "gate": "ledger",
+      "status": "pass",
+      "summary": "PASS (0.0% waste across 1 trace(s), 3 steps)"
+    },
+    "lock": {
+      "counts": {
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "details": {
+        "lock_path": "fixtures/mcp-lock.json",
+        "native_counts": {
+          "BREAKING": 0,
+          "CRITICAL": 0,
+          "INFO": 0,
+          "WARNING": 0
+        },
+        "native_status": "CLEAN",
+        "unversioned_drift": false
+      },
+      "duration_ms": 1.64,
+      "finding_count": 0,
+      "findings": [],
+      "fix_command": "agent-ci lock lock --snapshot fixtures/mcp-snapshot-clean.json -o fixtures/mcp-lock.json",
+      "gate": "lock",
+      "status": "pass",
+      "summary": "CLEAN (0 contract drift or poisoning findings)"
+    },
+    "replay": {
+      "counts": {
+        "high": 0,
+        "low": 0,
+        "medium": 0
+      },
+      "details": {
+        "pairs": [
+          {
+            "benign_count": 0,
+            "candidate": "fixtures/candidate-clean.json",
+            "finding_count": 0,
+            "golden": "fixtures/golden-trace.json",
+            "name": "calc-bugfix",
+            "passed": true
+          }
+        ],
+        "pairs_checked": 1
+      },
+      "duration_ms": 0.87,
+      "finding_count": 0,
+      "findings": [],
+      "fix_command": "agent-ci replay diff fixtures/golden-trace.json fixtures/candidate-clean.json",
+      "gate": "replay",
+      "status": "pass",
+      "summary": "PASS (1 pair(s) matched deterministically)"
+    }
+  },
+  "schema_version": "2.0.0",
+  "status": "pass",
+  "tool": "agent-ci",
+  "version": "2.0.0"
+}

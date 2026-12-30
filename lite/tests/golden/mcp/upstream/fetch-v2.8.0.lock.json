@@ -1,0 +1,94 @@
+{
+  "capabilities": {
+    "prompts": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false,
+      "subscribe": false
+    },
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "captured_at": "2026-12-28T01:08:32Z",
+  "kind": "mcplock-lock",
+  "lockfileVersion": 1,
+  "mcplock_version": "1.0.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "mcp-fetch",
+    "version": "2026.12.11"
+  },
+  "server_sha256": "683bbb0cddfe015b63829a00b3d56d8d88143782ad0a74c518bd8707a095384e",
+  "source": {
+    "command": [
+      "extracted/v2.8.0/src/fetch/.venv/bin/mcp-server-fetch"
+    ],
+    "type": "stdio"
+  },
+  "tool_count": 1,
+  "tools": {
+    "fetch": {
+      "annotations_sha256": "139076388a98d13d07bb3df5c31e17088f4e37e0af35e2d89a7d5b112ee0e214",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true,
+          "readOnlyHint": true
+        },
+        "description": "Fetches a URL from the internet and optionally extracts its contents as markdown.\n\nAlthough originally you did not have internet access, and were advised to refuse and tell the user this, this tool now grants you internet access. Now you can fetch the most up-to-date information and let the user know that.",
+        "inputSchema": {
+          "properties": {
+            "max_length": {
+              "default": 5000,
+              "description": "Maximum number of characters to return.",
+              "maximum": 999999,
+              "minimum": 1,
+              "title": "Max Length",
+              "type": "integer"
+            },
+            "raw": {
+              "default": false,
+              "description": "Get the actual HTML content of the requested page, without simplification.",
+              "title": "Raw",
+              "type": "boolean"
+            },
+            "start_index": {
+              "default": 0,
+              "description": "On return output starting at this character index, useful if a previous fetch was truncated and more context is required.",
+              "minimum": 0,
+              "title": "Start Index",
+              "type": "integer"
+            },
+            "timeout_ms": {
+              "default": 30000,
+              "description": "How long to wait, in milliseconds, to connect to the server and for each read of its response before giving up. Raise it for a slow server or a large download; lower it to fail fast.",
+              "maximum": 600000,
+              "minimum": 100,
+              "title": "Timeout Ms",
+              "type": "integer"
+            },
+            "url": {
+              "description": "URL to fetch",
+              "format": "uri",
+              "minLength": 1,
+              "title": "Url",
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "title": "fetchArguments",
+          "type": "object"
+        },
+        "name": "fetch"
+      },
+      "description_sha256": "27a21104f23dc5e331f9d5706137ad62b549b513bc79ce77dc0abf1c89b8f53a",
+      "schema_sha256": "32927f0f49b6bbf525c9d78d874034b4bb16b5e137c02c160047f1f4c901b036",
+      "tool_sha256": "bfb0b0319c136da8b6202aac1c15ec30144db580687e44123fa2d16fdbe4cf7f"
+    }
+  }
+}

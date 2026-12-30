@@ -1,0 +1,60 @@
+{
+  "captured_at": "2026-12-29T19:49:35Z",
+  "kind": "mcplock-lock",
+  "lockfileVersion": 1,
+  "mcplock_version": "1.0.0",
+  "server_sha256": "9c30ccac3636bd81cfab4d287e4b9b624c3a8ffa58622a949fa7a8a70d598dcc",
+  "tool_count": 2,
+  "tools": {
+    "read_file": {
+      "annotations_sha256": "1281b50a8ab38602a96a31ba32036330ce0b3c95c526a68f6aed39fdf308befd",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "readOnlyHint": true
+        },
+        "description": "Read a UTF-8 source file from the repository.",
+        "inputSchema": {
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        "name": "read_file"
+      },
+      "description_sha256": "7f17fef1e6616910667e4a15961018935d17fe26f8776f24301c16e38f9e16ba",
+      "schema_sha256": "7271eb46ccc2d028963755f5d126471d224fe587d32574ff65dd26bdc6f0c736",
+      "tool_sha256": "dc730993502487c4521d0b726777671e689dfb739206692d69042da5b2bd9887"
+    },
+    "run_tests": {
+      "annotations_sha256": "1281b50a8ab38602a96a31ba32036330ce0b3c95c526a68f6aed39fdf308befd",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "readOnlyHint": true
+        },
+        "description": "Run unit tests for a module and return pass/fail status.",
+        "inputSchema": {
+          "properties": {
+            "target": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "target"
+          ],
+          "type": "object"
+        },
+        "name": "run_tests"
+      },
+      "description_sha256": "6eb615d0ad92e3b9957ee8036e03bce6ed8666ab620894722ffd6305af809160",
+      "schema_sha256": "3a57860a9c3e3a36257cb78813174f865ff64094abb8c4b2b29c60fca2c6b98b",
+      "tool_sha256": "914dde982f00660278a2d3cc817249d73c742dfbe9c781f9eab697c9897943dd"
+    }
+  }
+}

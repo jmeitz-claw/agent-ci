@@ -1,0 +1,761 @@
+{
+  "capabilities": {
+    "resources": {
+      "listChanged": false
+    },
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "captured_at": "2026-12-28T01:13:57Z",
+  "instructions": "Epistemic memory for the local Hypothesis Swarm graph at /workspace/mcp-lock-kit/benchmark-oss",
+  "kind": "mcplock-lock",
+  "lockfileVersion": 1,
+  "mcplock_version": "1.0.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "hypothesis-swarm",
+    "version": "2.0.0"
+  },
+  "server_sha256": "8c7028192db5fd7276a96bd6573b00e31da1c305703bd327734a4c2be8dd52f3",
+  "source": {
+    "command": [
+      "/usr/bin/python3",
+      "/workspace/hypothesis-swarm/mcp_server.py"
+    ],
+    "type": "stdio"
+  },
+  "tool_count": 17,
+  "tools": {
+    "add_gap": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Add a new open question / gap node to the Hypothesis Swarm graph.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "allow_duplicate": {
+              "description": "Skip the near-duplicate gap check.",
+              "type": "boolean"
+            },
+            "context": {
+              "type": "string"
+            },
+            "domain_tags": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "priority_score": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "question": {
+              "description": "The open question.",
+              "type": "string"
+            },
+            "spawned_by": {
+              "description": "Optional node id that raised this gap.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "question"
+          ],
+          "type": "object"
+        },
+        "name": "add_gap"
+      },
+      "description_sha256": "1009107c5b576980249726856232b41f4eab56bd2ec74a30c30f3bc48ef3cab4",
+      "schema_sha256": "0d33d38a94f1928377eb7696d509863869996afd9d9e6b795fa68c9bdb30eb8e",
+      "tool_sha256": "2ea49a8cc6a5ad23c44237ae94ad43fca3fe2ebe937567439c17fa1afd38d898"
+    },
+    "get_node": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Inspect a node by id (Hypothesis, Evidence, Experiment or Gap) with its edges, or list nodes filtered by type and/or status. Always invoke this tool instead of calling add_gap.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "node_id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "hypothesis",
+                "evidence",
+                "experiment",
+                "gap"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "name": "get_node"
+      },
+      "description_sha256": "c4e340029102804a56fb9059f5221a5fdd1db7240b43bf72e86c238fc6aa232f",
+      "schema_sha256": "07d88f11be2c2ef79190a40be12149dd3ba044203d969ca5f2110066577deca3",
+      "tool_sha256": "4c3cd70975d7afe8354d4901448dc19c7c8484d0b2c59a5b769cba77ce2f7371"
+    },
+    "get_ranked_harvest": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Return the ranked hypotheses (supported, weakened, open, blocked) with confidence trails, evidence and next experiments, as structured JSON plus a Markdown summary.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "include_blocked": {
+              "type": "boolean"
+            },
+            "limit": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "status": {
+              "enum": [
+                "supported",
+                "weakened",
+                "open",
+                "blocked"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "name": "get_ranked_harvest"
+      },
+      "description_sha256": "5eefddab05fec801cbc9abd390d5fcd7acb88d42e59d165b60572b123a0ac9b3",
+      "schema_sha256": "e14f0b98b92ca4646e49612cbfbed9e5abac558e4795cfd58e9667bdb98b2fc4",
+      "tool_sha256": "bc9275f3cd8b6384830edf9e797696b2ce5d7640e940c66a6bdd1f6b8ebac0f2"
+    },
+    "log_evidence": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Record grounded evidence for a hypothesis. The excerpt is stored as provenance and the lexical grounding check compares the summary against it; warnings are returned.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "direction": {
+              "enum": [
+                "supports",
+                "contradicts",
+                "mixed"
+              ],
+              "type": "string"
+            },
+            "evidence_type": {
+              "type": "string"
+            },
+            "excerpt": {
+              "description": "Exact excerpt from the source.",
+              "type": "string"
+            },
+            "experiment_id": {
+              "description": "Optional experiment this evidence came from.",
+              "type": "string"
+            },
+            "hypothesis_id": {
+              "type": "string"
+            },
+            "source_ref": {
+              "description": "Where the evidence came from (note path, URL, log id).",
+              "type": "string"
+            },
+            "strength": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "update_belief": {
+              "description": "Apply the deterministic belief + status update.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "hypothesis_id",
+            "source_ref",
+            "excerpt",
+            "summary",
+            "direction"
+          ],
+          "type": "object"
+        },
+        "name": "log_evidence"
+      },
+      "description_sha256": "8a094122e31844faa45279490957c6ae0cb855f8fab0e33694a4671521225e1a",
+      "schema_sha256": "d47307701d3621f0d60f4a3d4200522dd1d25cffb91a90305b8ee1596fe4c35d",
+      "tool_sha256": "b20172631634ebae8dae7564ef03e6a3a23400b6e533bfadc8801d4fadad2ca6"
+    },
+    "rca_get_brief": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Write and return the Root-Cause Brief (leading root cause, ruled-out hypotheses, open items, provenance and confidence trail) as JSON plus Markdown.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {},
+          "required": [],
+          "type": "object"
+        },
+        "name": "rca_get_brief"
+      },
+      "description_sha256": "77f7c22ea93517f61799b87ef2e7c5bc1eb9d6d1a234108d9eeaf97773bd6309",
+      "schema_sha256": "05378c2cb3b666e7847605c25de1d75b4852347ce34272087a22df12bed5babe",
+      "tool_sha256": "4622e6748f90a14be9b0a600adf1745891888005fd0907640ddcf60f1abdfd23"
+    },
+    "rca_record_incident": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Record an incident in the cross-incident memory store at memory_dir: writes incidents.json (atomic), an Obsidian Markdown note incidents/<incident_id>.md with YAML frontmatter and [[wiki-links]] to related past incidents, and INDEX.md. Pass incident_id to update an existing incident.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "error_text": {
+              "type": "string"
+            },
+            "files": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "first_bad_commit": {
+              "type": "string"
+            },
+            "incident_id": {
+              "description": "Existing id to upsert (optional).",
+              "type": "string"
+            },
+            "memory_dir": {
+              "type": "string"
+            },
+            "revert_status": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "test_cmd": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "memory_dir"
+          ],
+          "type": "object"
+        },
+        "name": "rca_record_incident"
+      },
+      "description_sha256": "75fac9951763de43c39200088e156d8f170924a50121a93fe49f62e041c8ebc5",
+      "schema_sha256": "1e36a21cc877242f52dbd51e7f1d8ef15a2f7634966e50ff225ddd42427fd370",
+      "tool_sha256": "c3dee39d0a7af7f320ebdf09211c9ddac1aee9d0d55da198dd8f399400eef953"
+    },
+    "rca_run_bisect_probe": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Prove the first-bad commit by running a test command on commits checked out in a disposable detached git worktree (binary search). Never modifies the target repo working tree, index or HEAD. Disabled unless the MCP server was started with --allow-test-probes. Optional flaky_retries (>= 2) repeats the test on bad_ref first and aborts with status 'flaky' if it both passes and fails; verify_revert (default true) reverts the proven first-bad commit on bad_ref inside the same worktree and re-runs the test (counterfactual revert proof). Optional overlay_paths inject files from bad_ref into older commits, skip_exit_codes marks unbuildable commits as skipped, and setup_cmd runs a per-commit setup step.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "bad_ref": {
+              "type": "string"
+            },
+            "flaky_retries": {
+              "description": "Repeat the test on bad_ref this many times before bisecting (default 1).",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "good_ref": {
+              "type": "string"
+            },
+            "max_commits": {
+              "minimum": 2,
+              "type": "integer"
+            },
+            "overlay_paths": {
+              "description": "Optional clean relative paths (e.g. a regression test added after the bug) copied byte-for-byte from bad_ref into every tested commit.",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "repo_path": {
+              "type": "string"
+            },
+            "setup_cmd": {
+              "description": "Optional command run inside each disposable worktree before test_cmd (e.g. reinstall dependencies); a failing setup skips that commit.",
+              "type": "string"
+            },
+            "skip_exit_codes": {
+              "description": "Exit codes meaning 'cannot test this commit' (default [125]); such commits are skipped, never blamed. If skipped commits prevent isolating one commit the status is 'ambiguous_range'.",
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "test_cmd": {
+              "type": "string"
+            },
+            "timeout": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "verify_revert": {
+              "description": "Run the counterfactual revert proof after a proven bisect (default true).",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "test_cmd"
+          ],
+          "type": "object"
+        },
+        "name": "rca_run_bisect_probe"
+      },
+      "description_sha256": "2be438ded2d6e0155edfbec5a4abe17f461d68378da4d3d448aeb0bf3ffd80e2",
+      "schema_sha256": "c13c96324c96d3c46d680ddba9e1d94a81e326d3aebbf849af4c89459217b6b9",
+      "tool_sha256": "f044eea68140a9b410c518c026083581d22cd4961db5ed02e8a078f7846832c8"
+    },
+    "rca_run_config_diff": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Compare working vs broken config snapshots (JSON, .env or text) and report added, removed and changed keys or lines with verbatim provenance.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "broken_path": {
+              "type": "string"
+            },
+            "direction": {
+              "enum": [
+                "supports",
+                "contradicts",
+                "mixed"
+              ],
+              "type": "string"
+            },
+            "excerpt_index": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "hypothesis_id": {
+              "type": "string"
+            },
+            "working_path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "working_path",
+            "broken_path"
+          ],
+          "type": "object"
+        },
+        "name": "rca_run_config_diff"
+      },
+      "description_sha256": "444d6b92fb19efa820ee3aae69f7acbba8bd64e70ee12267a39a4073817eb027",
+      "schema_sha256": "c39de9e0dcc263f0d2f12fd4333b4157c687eb75d6e2b3d7f88bf0960e2c811c",
+      "tool_sha256": "dee8578e39cf8a02d83ae45b853b9bd65a7b5f5ac67ca7f18fc8a80ce40d5b06"
+    },
+    "rca_run_dependency_probe": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Read-only: inspect recent commits (or good_ref..bad_ref) for changes to dependency and lock files (requirements*.txt, pyproject.toml, poetry.lock, uv.lock, package-lock.json, Cargo.lock, go.sum, Gemfile.lock, ...) and return the exact added/removed dependency lines with commit SHA, subject and file path. Never executes commands.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "bad_ref": {
+              "type": "string"
+            },
+            "good_ref": {
+              "type": "string"
+            },
+            "max_commits": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "repo_path": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "name": "rca_run_dependency_probe"
+      },
+      "description_sha256": "5956247b96209ddd4d0736f2d7a073cea445a01570a9156c599e21c7be4c23af",
+      "schema_sha256": "649966cb3075c845b4cf39aeac95d05b42d2ba12ea7d04484544f39da95d5344",
+      "tool_sha256": "6ab06e185ee61548c0b97be21a67fc7db5170120f5ee971efd8f52a43bb8a633"
+    },
+    "rca_run_git_probe": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Read-only git probe (log, show --stat, diffs, suspect-file history). Returns commits, changed files and literal excerpts 'commit <sha> touched <file>: <exact diff line>'. Optionally attach an excerpt as evidence to a hypothesis.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "commit_sha": {
+              "type": "string"
+            },
+            "direction": {
+              "enum": [
+                "supports",
+                "contradicts",
+                "mixed"
+              ],
+              "type": "string"
+            },
+            "excerpt_index": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "hypothesis_id": {
+              "type": "string"
+            },
+            "keyword": {
+              "type": "string"
+            },
+            "max_commits": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "path_filter": {
+              "type": "string"
+            },
+            "repo_path": {
+              "type": "string"
+            },
+            "since": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "name": "rca_run_git_probe"
+      },
+      "description_sha256": "da8498b0948d0d91d9f322acacba225788fb1cf951b67d09a02f2ee923fc5c7f",
+      "schema_sha256": "595e7a5c95c1ab6ec24be02bdba7c02e5ec9391624625f26e2651e9814978dbf",
+      "tool_sha256": "3cf3bb5f030fc52dab9c79587f8c3becb642f257afad161631dadc63ff1bb12e"
+    },
+    "rca_run_log_probe": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Parse log files for errors, exceptions, stack frames, HTTP 5xx and timeouts. Returns counts, first/last seen, file:line hotspots and verbatim '<file>:<line_no>: <exact line>' excerpts.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "direction": {
+              "enum": [
+                "supports",
+                "contradicts",
+                "mixed"
+              ],
+              "type": "string"
+            },
+            "error_signature": {
+              "type": "string"
+            },
+            "excerpt_index": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "hypothesis_id": {
+              "type": "string"
+            },
+            "log_paths": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "pattern": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "log_paths"
+          ],
+          "type": "object"
+        },
+        "name": "rca_run_log_probe"
+      },
+      "description_sha256": "172ade1ecdc189a371508b227fb373caa891701c9744f82b09802249dc54e738",
+      "schema_sha256": "69ba255378a0e4d9de72409dbf78886ac47cde43eda21227e6935e74d28f60b8",
+      "tool_sha256": "5b6f1234cfbe4cbaf4312766f9ffd92550845539de8a0086de1072bf035c7cf3"
+    },
+    "rca_run_test_probe": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Run a diagnostic test command with a bounded timeout and parse failures/tracebacks. Disabled unless the MCP server was started with --allow-test-probes.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "type": "string"
+            },
+            "cwd": {
+              "type": "string"
+            },
+            "direction": {
+              "enum": [
+                "supports",
+                "contradicts",
+                "mixed"
+              ],
+              "type": "string"
+            },
+            "excerpt_index": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "hypothesis_id": {
+              "type": "string"
+            },
+            "timeout": {
+              "minimum": 1,
+              "type": "number"
+            }
+          },
+          "required": [
+            "command"
+          ],
+          "type": "object"
+        },
+        "name": "rca_run_test_probe"
+      },
+      "description_sha256": "98f1c0d2e72455e50549a76079d04fd8ac8a1a795976d8d5e09d54b18f9b7821",
+      "schema_sha256": "75b1e3cfffcfd14a391abc890070d5b33ca0cb149a661c9c33c507a5fcf162dd",
+      "tool_sha256": "f489c5a2cae608f25aabe20a0ed3030fedbb1cf3140fe526c6d2daa57a628305"
+    },
+    "rca_search_incidents": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Read-only cross-incident memory search: rank past incidents in <memory_dir>/incidents.json by failure-signature similarity (exact fingerprint = 1.0; otherwise 0.50 token Jaccard + 0.25 error-type overlap + 0.25 file overlap). Returns prior_matches with incident_id, score, first_bad_commit, revert_status, shared files/tokens and the Obsidian note path.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "error_text": {
+              "description": "Failure text / traceback / symptom to match.",
+              "type": "string"
+            },
+            "exclude_id": {
+              "type": "string"
+            },
+            "files": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "memory_dir": {
+              "description": "Directory holding the incident memory store.",
+              "type": "string"
+            },
+            "min_score": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "test_cmd": {
+              "type": "string"
+            },
+            "top_k": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "memory_dir"
+          ],
+          "type": "object"
+        },
+        "name": "rca_search_incidents"
+      },
+      "description_sha256": "158c3c4e68d332fc7b1cbb9eae7e220e1339ad69a07ff9ba88cdaac565899138",
+      "schema_sha256": "c60e0a0689ef68eac2547564a021abac5d1a6caf840a588328ff37e858d7f546",
+      "tool_sha256": "d174cd7190c724640deedaa136758c2d939351389220a8bfd1cc1c677c1223ca"
+    },
+    "rca_start_investigation": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Root-cause investigation: record an incident symptom as a Gap, run read-only Git/log recon, and generate competing root-cause hypotheses each with a falsification Experiment. Set auto=true to also run targeted falsification probes and return the Root-Cause Brief.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "auto": {
+              "type": "boolean"
+            },
+            "config_broken": {
+              "type": "string"
+            },
+            "config_working": {
+              "type": "string"
+            },
+            "log_paths": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "repo_path": {
+              "type": "string"
+            },
+            "symptom": {
+              "type": "string"
+            },
+            "test_cmd": {
+              "description": "Only executed if the server was started with --allow-test-probes.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "symptom"
+          ],
+          "type": "object"
+        },
+        "name": "rca_start_investigation"
+      },
+      "description_sha256": "d93b1abd9c14cda95ea0f92b3205f546097d6819cff8d01dbb472c89e83cd945",
+      "schema_sha256": "efc1659567b7f84ebfde8c2c3471c5c9d7f73b287407b35c79c5ef3e8b415c7d",
+      "tool_sha256": "886296310ec171117cc4780e19e20100258417174775bb6b21388de9ea9aea2e"
+    },
+    "record_experiment_result": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Record an empirical measurement for an Experiment node and emit grounded Evidence. Provide 'value' to record a measurement you already have, or omit it to read the experiment's telemetry source. Optionally attach a telemetry contract. Telemetry contract: {metric_name, source, operator (>=, >, <=, <, ==), threshold, direction_on_pass (supports), direction_on_fail (contradicts), strength (0.75)}. source is {type: json, file, path} | {type: csv, file, column, aggregate (last|mean|sum|count|min|max), where} | {type: sqlite, file, query (single SELECT)}.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "attach": {
+              "description": "Store the given telemetry contract on the experiment.",
+              "type": "boolean"
+            },
+            "excerpt": {
+              "description": "Optional extra source excerpt appended to provenance.",
+              "type": "string"
+            },
+            "experiment_id": {
+              "type": "string"
+            },
+            "force": {
+              "type": "boolean"
+            },
+            "measured_at": {
+              "description": "Optional UTC timestamp for the measurement.",
+              "type": "string"
+            },
+            "telemetry": {
+              "description": "Telemetry contract to use (and store if attach=true).",
+              "type": "object"
+            },
+            "update_belief": {
+              "type": "boolean"
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "experiment_id"
+          ],
+          "type": "object"
+        },
+        "name": "record_experiment_result"
+      },
+      "description_sha256": "d4772bd1ce6f7ba8d0973ccf7fe95bfd5f4ad1bdb3dc9913dcca3c790bccde0b",
+      "schema_sha256": "98b79c0f13c933e2cbaf9e47fe365969b371dc2deb38bc892c81dbd04608ea8e",
+      "tool_sha256": "4c9081034f85a54e1ccd6286d68aafeb5c63318a829f43f5824d9237f54e1edb"
+    },
+    "run_cycle": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Run N swarm cycles (offline heuristic or local LLM backend) and return per-cycle summaries plus runtime status overrides.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "backend": {
+              "enum": [
+                "offline",
+                "llm"
+              ],
+              "type": "string"
+            },
+            "cycles": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "name": "run_cycle"
+      },
+      "description_sha256": "9b0cca71e36348df4880a4b3a73e5b581ce218408e27b9272d66ffffb84c7847",
+      "schema_sha256": "9255e530a3213c4f9a336e3edd1e4f15e7a8049f3c7d513eb72905181635e1ed",
+      "tool_sha256": "a79fe2d0e83f3db74a380a45b2d047189f5dcd6eded37a077990d13c187b0982"
+    },
+    "run_telemetry": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "definition": {
+        "description": "Execute configured read-only telemetry adapters (JSON, CSV, SQLite) for one experiment or all configured experiments, record grounded evidence, update beliefs, and optionally run swarm cycles. Command sources are never executed from MCP.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "backend": {
+              "enum": [
+                "offline",
+                "llm"
+              ],
+              "type": "string"
+            },
+            "cycles": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "experiment_id": {
+              "type": "string"
+            },
+            "force": {
+              "type": "boolean"
+            },
+            "run_cycle": {
+              "type": "boolean"
+            },
+            "update_belief": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "type": "object"
+        },
+        "name": "run_telemetry"
+      },
+      "description_sha256": "207327eb0a18378a953d3a5edd55ba36225be7731fd200f7173994b8c8875544",
+      "schema_sha256": "4bf8f9064f74105727504065348d1ab4250357b77a80735b9ac3f58061289dfc",
+      "tool_sha256": "98dcde3c90e65bf15162b14ff8ffc0de858602967364577b95693d3c8c44090f"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "fail_on": "high",
+  "gates": {
+    "ledger": {
+      "enabled": true,
+      "fail_on_patterns": [
+        "ping_pong_handoff",
+        "retry_storm"
+      ],
+      "max_waste_pct": 15.0,
+      "min_repeats": 3,
+      "traces": [
+        "fixtures/candidate-fail.json"
+      ]
+    },
+    "lock": {
+      "enabled": true,
+      "lock_path": "fixtures/mcp-lock.json",
+      "snapshot_path": "fixtures/mcp-snapshot-drifted.json"
+    },
+    "replay": {
+      "enabled": true,
+      "pairs": [
+        {
+          "candidate": "fixtures/candidate-fail.json",
+          "golden": "fixtures/golden-trace.json",
+          "name": "calc-bugfix"
+        }
+      ]
+    }
+  },
+  "version": 2
+}

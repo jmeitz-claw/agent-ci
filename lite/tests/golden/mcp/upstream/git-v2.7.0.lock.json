@@ -1,0 +1,604 @@
+{
+  "capabilities": {
+    "prompts": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false,
+      "subscribe": false
+    },
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "captured_at": "2026-12-28T01:08:26Z",
+  "instructions": "This server is confined to the Git repository at /workspace/mcp-lock-kit/benchmark-oss/clones/servers. Pass exactly that path as repo_path to every tool and prompt: a path outside that repository is refused.",
+  "kind": "mcplock-lock",
+  "lockfileVersion": 1,
+  "mcplock_version": "1.0.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "mcp-git",
+    "version": "2026.12.5"
+  },
+  "server_sha256": "ce19ac79dc2d7b84906fda632e7e375b71a1907d2d5c2dfd67a116bdc8665eb9",
+  "source": {
+    "command": [
+      "extracted/v2.7.0/src/git/.venv/bin/mcp-server-git",
+      "--repository",
+      "/workspace/mcp-lock-kit/benchmark-oss/clones/servers"
+    ],
+    "type": "stdio"
+  },
+  "tool_count": 14,
+  "tools": {
+    "git_add": {
+      "annotations_sha256": "73a3e8d549eea999d3de31ff52b0e27d51638d6060a922263264427c67a8cbb4",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": false
+        },
+        "description": "Adds file contents to the staging area",
+        "inputSchema": {
+          "properties": {
+            "files": {
+              "description": "Paths of the files to stage, relative to the repository root or absolute inside it. ['.'] stages everything",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "title": "Files",
+              "type": "array"
+            },
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "files"
+          ],
+          "title": "addArguments",
+          "type": "object"
+        },
+        "name": "git_add"
+      },
+      "description_sha256": "026b116c0e933dc0a5d513f925bd81342957f60e2a78a77bf828dd09eb53cb08",
+      "schema_sha256": "13fdd738ab3cdc610fb66f3c64a00c66c2add895c17ceb933dfb177115bda8fa",
+      "tool_sha256": "a679a6a6aebead1501070a3f881aff669b56dd858b96221a9b17a09f6db4b388"
+    },
+    "git_branch": {
+      "annotations_sha256": "ae78503371695cf7d7b89784165a967b2135219ecf6527f06a2c1c73d05c6ae6",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "List Git branches",
+        "inputSchema": {
+          "properties": {
+            "branch_type": {
+              "description": "Whether to list local branches ('local'), remote branches ('remote') or all branches('all').",
+              "title": "Branch Type",
+              "type": "string"
+            },
+            "contains": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified",
+              "title": "Contains"
+            },
+            "not_contains": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified",
+              "title": "Not Contains"
+            },
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "branch_type"
+          ],
+          "title": "branchArguments",
+          "type": "object"
+        },
+        "name": "git_branch"
+      },
+      "description_sha256": "8df931532612b535afc4108cbdb543a85fda60014345e40294653abaf5260d78",
+      "schema_sha256": "fe480e5e109b79885408ab210f2d9cbc22c9e40eeb36207d14750b582b03f41c",
+      "tool_sha256": "550b4e6ff4797a1d5f344552509560d5530d19b70953dacef21c7a72a827ea5f"
+    },
+    "git_checkout": {
+      "annotations_sha256": "d72d3cb182e3d7fcf0b1c6782251eee772cdf2a99470e1a4bd6a006b5c8f4e25",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false
+        },
+        "description": "Switches branches",
+        "inputSchema": {
+          "properties": {
+            "branch_name": {
+              "description": "The branch to switch to. A tag, commit SHA or remote-tracking branch is also accepted, and detaches HEAD",
+              "title": "Branch Name",
+              "type": "string"
+            },
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "branch_name"
+          ],
+          "title": "checkoutArguments",
+          "type": "object"
+        },
+        "name": "git_checkout"
+      },
+      "description_sha256": "9e9cdf7a220d3ff17696bf091a3f1b274fbd663bacef49f1f986b82f2410d4b8",
+      "schema_sha256": "9da0db06dbe43a290c37a5f66069cc744e799fe1577faec73d866936194b5dd0",
+      "tool_sha256": "d7b85360ae15b3ac77ef33460cbc8357409a752445383e14ad30288f192f1304"
+    },
+    "git_commit": {
+      "annotations_sha256": "d72d3cb182e3d7fcf0b1c6782251eee772cdf2a99470e1a4bd6a006b5c8f4e25",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false
+        },
+        "description": "Records changes to the repository",
+        "inputSchema": {
+          "properties": {
+            "message": {
+              "description": "The commit message",
+              "title": "Message",
+              "type": "string"
+            },
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "message"
+          ],
+          "title": "commitArguments",
+          "type": "object"
+        },
+        "name": "git_commit"
+      },
+      "description_sha256": "324a12145a04a7e8da17053793482f94dedfc5319be585081abd4646482a72fa",
+      "schema_sha256": "323381ebe3764732021fab32371fc9aac6c8b4df2f2469f697bbe2c078f20056",
+      "tool_sha256": "35dc58c9c0d2d8380ddf4f9b21729781e3952468be51838f55f7d39e5eebb4b9"
+    },
+    "git_create_branch": {
+      "annotations_sha256": "d72d3cb182e3d7fcf0b1c6782251eee772cdf2a99470e1a4bd6a006b5c8f4e25",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false
+        },
+        "description": "Creates a new branch from an optional base branch or commit",
+        "inputSchema": {
+          "properties": {
+            "base_branch": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Branch, tag or commit SHA to create the branch from. Defaults to the current branch, or to the current commit when HEAD is detached",
+              "title": "Base Branch"
+            },
+            "branch_name": {
+              "description": "The name of the new branch to create",
+              "title": "Branch Name",
+              "type": "string"
+            },
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "branch_name"
+          ],
+          "title": "create_branchArguments",
+          "type": "object"
+        },
+        "name": "git_create_branch"
+      },
+      "description_sha256": "a32d5b912dd6ca29391bcd7a0cc088049aad71623cfdb82a570d2031b7198a9f",
+      "schema_sha256": "c0f3172f7e47b946e3ddd84eacc62a8951241dddc68fce15075375a06cc8da55",
+      "tool_sha256": "66c697c3d057e571c99c0868caaa81cdfb9076e7963764849e370dfe02809ae1"
+    },
+    "git_diff": {
+      "annotations_sha256": "ae78503371695cf7d7b89784165a967b2135219ecf6527f06a2c1c73d05c6ae6",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "Shows differences between branches or commits, or across a revision range (main..feature, main...feature)",
+        "inputSchema": {
+          "properties": {
+            "context_lines": {
+              "default": 3,
+              "description": "Number of context lines to show around each change. Defaults to 3.",
+              "title": "Context Lines",
+              "type": "integer"
+            },
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            },
+            "target": {
+              "description": "A branch, tag, commit SHA or relative revision (HEAD~1) to diff the working tree against, or a revision range (main..feature, main...feature) to diff between",
+              "title": "Target",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "target"
+          ],
+          "title": "diffArguments",
+          "type": "object"
+        },
+        "name": "git_diff"
+      },
+      "description_sha256": "b35ab6a14859a90ed3eae4a7130dbdf64d2a1309a86879202648a4a47fc6759e",
+      "schema_sha256": "1c79c291a7d5e8add6da5819de209f7104210dbcfa29018810a10899216f5f74",
+      "tool_sha256": "a5b96ddb439b47ae29a7a0fa7d80f22f96678f7c93904eb1601f4b62f39e7f95"
+    },
+    "git_diff_staged": {
+      "annotations_sha256": "ae78503371695cf7d7b89784165a967b2135219ecf6527f06a2c1c73d05c6ae6",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "Shows changes that are staged for commit",
+        "inputSchema": {
+          "properties": {
+            "context_lines": {
+              "default": 3,
+              "description": "Number of context lines to show around each change. Defaults to 3.",
+              "title": "Context Lines",
+              "type": "integer"
+            },
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "title": "diff_stagedArguments",
+          "type": "object"
+        },
+        "name": "git_diff_staged"
+      },
+      "description_sha256": "3c5b5745da0d1365d2364c0af52df83567c9c72872d6558f6500a40fbb16834a",
+      "schema_sha256": "7731a28db54f477cbf268026308f9f717aaa6ca5ef60985de98ff9ad1055613c",
+      "tool_sha256": "1c9c00d22a74d445ac690cb66cad8a7e162057d35787a04816ec4f689cab2069"
+    },
+    "git_diff_unstaged": {
+      "annotations_sha256": "ae78503371695cf7d7b89784165a967b2135219ecf6527f06a2c1c73d05c6ae6",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "Shows changes in the working directory that are not yet staged",
+        "inputSchema": {
+          "properties": {
+            "context_lines": {
+              "default": 3,
+              "description": "Number of context lines to show around each change. Defaults to 3.",
+              "title": "Context Lines",
+              "type": "integer"
+            },
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "title": "diff_unstagedArguments",
+          "type": "object"
+        },
+        "name": "git_diff_unstaged"
+      },
+      "description_sha256": "0a76ab0765717d205117c421fffaa87fa4e67c52bdb237b47a0085d6de4212d1",
+      "schema_sha256": "44e00462091d7c6faea05d5528d4043e1ea98894e0ff12c07106c03774368d54",
+      "tool_sha256": "9b6576898312c0d16d99775e150ec8e511ff0c7939882cee58d638151caab96b"
+    },
+    "git_log": {
+      "annotations_sha256": "ae78503371695cf7d7b89784165a967b2135219ecf6527f06a2c1c73d05c6ae6",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.",
+        "inputSchema": {
+          "properties": {
+            "end_timestamp": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+              "title": "End Timestamp"
+            },
+            "max_count": {
+              "default": 10,
+              "description": "Maximum number of commits to show. Must be at least 1.",
+              "minimum": 1,
+              "title": "Max Count",
+              "type": "integer"
+            },
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            },
+            "start_timestamp": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+              "title": "Start Timestamp"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "title": "logArguments",
+          "type": "object"
+        },
+        "name": "git_log"
+      },
+      "description_sha256": "a579cb85d6959e295a7f82078d36064f4ae3c37ef26795761042b41107e6f10a",
+      "schema_sha256": "b24018418acec98f42d960cec3fddf96c28ddfc2b5ba1d3624ace582d7dd39b9",
+      "tool_sha256": "ecb5b698c7ca3124b33e16306346bedcb6eba9ae6148adf25253731caa319b43"
+    },
+    "git_merge": {
+      "annotations_sha256": "73a3e8d549eea999d3de31ff52b0e27d51638d6060a922263264427c67a8cbb4",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": false
+        },
+        "description": "Merges a branch into the current branch. Fast-forward only unless fast_forward_only is false; refuses a dirty working tree, and aborts a merge that conflicts, leaving the repository unchanged",
+        "inputSchema": {
+          "properties": {
+            "fast_forward_only": {
+              "default": true,
+              "description": "Only fast-forward, failing if the branches have diverged. False allows a merge commit",
+              "title": "Fast Forward Only",
+              "type": "boolean"
+            },
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            },
+            "source_branch": {
+              "description": "Branch, tag or commit to merge into the current branch",
+              "title": "Source Branch",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "source_branch"
+          ],
+          "title": "mergeArguments",
+          "type": "object"
+        },
+        "name": "git_merge"
+      },
+      "description_sha256": "a6a0db8523934d6fc01f5b2b4549bf97cb64e3963f484cd9b23a69c6654aed2e",
+      "schema_sha256": "5766ad13964930a2a3bf16fb14088ff602e06d2005da431ab679eefdf4b4fee7",
+      "tool_sha256": "6c54e6b9e6bc93880db295c6b07a3efec8412aa0fe44793232f857bb316de8ac"
+    },
+    "git_remote": {
+      "annotations_sha256": "ae78503371695cf7d7b89784165a967b2135219ecf6527f06a2c1c73d05c6ae6",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "Lists the repository's remotes with their fetch and push URLs, like `git remote -v`. Credentials embedded in a URL's userinfo, query values or fragment are shown as <redacted>; path segments are shown as configured",
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "title": "remoteArguments",
+          "type": "object"
+        },
+        "name": "git_remote"
+      },
+      "description_sha256": "0e1f061eff42925baa0a354e8f43352739a0b9f748ab9e47936d1004948ecbde",
+      "schema_sha256": "32882cb39a96cb244a4607c488785602535ebed98a57d8ac9ef4346d0797fba6",
+      "tool_sha256": "65140646e8561180933f68c39f637f517cc59a715a922c25e84fdaac0831494d"
+    },
+    "git_reset": {
+      "annotations_sha256": "eac8ce4ef2f806dc71b6ab74b1b7f45db5d763fc21c243fac665161bb8d6fb60",
+      "definition": {
+        "annotations": {
+          "destructiveHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": false
+        },
+        "description": "Unstages all staged changes",
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "title": "resetArguments",
+          "type": "object"
+        },
+        "name": "git_reset"
+      },
+      "description_sha256": "8b31c7474e5439a272c305948749a4b9e25ee1e089600b0cedcca4493b7e0409",
+      "schema_sha256": "6d6e24371ac35a35584d881bcc13879da8f3668bef3c5eed811eb5b39399dffe",
+      "tool_sha256": "fbd5c849f0b377508acf4a031d6e2be29979c7263a746830179059e50a3a4734"
+    },
+    "git_show": {
+      "annotations_sha256": "ae78503371695cf7d7b89784165a967b2135219ecf6527f06a2c1c73d05c6ae6",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "Shows the contents of a commit, or of a file or directory given as <revision>:<path>",
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            },
+            "revision": {
+              "description": "The commit to show: a branch, tag, commit SHA or relative revision (HEAD~1). <revision>:<path> shows a file's contents or a directory's listing at that revision",
+              "title": "Revision",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path",
+            "revision"
+          ],
+          "title": "showArguments",
+          "type": "object"
+        },
+        "name": "git_show"
+      },
+      "description_sha256": "4b8c345bbc56873dcce4d4376fa14812e32d6b2da5c1a569d70b66d2b7b04bf8",
+      "schema_sha256": "dd0165dde58693e9f792c259b723a21e485f0b963eea9658176454567df75fe9",
+      "tool_sha256": "0bc480fc504e228422ece599f28174021a57179c001ebb78f25562d69f5d74c4"
+    },
+    "git_status": {
+      "annotations_sha256": "ae78503371695cf7d7b89784165a967b2135219ecf6527f06a2c1c73d05c6ae6",
+      "definition": {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false,
+          "readOnlyHint": true
+        },
+        "description": "Shows the working tree status",
+        "inputSchema": {
+          "properties": {
+            "repo_path": {
+              "description": "The path to the Git repository.",
+              "title": "Repo Path",
+              "type": "string"
+            }
+          },
+          "required": [
+            "repo_path"
+          ],
+          "title": "statusArguments",
+          "type": "object"
+        },
+        "name": "git_status"
+      },
+      "description_sha256": "ce7611fb5066bb45dce0b2c8d33c0c5c360c185ff12bccdf5c53f31b72c0ab9b",
+      "schema_sha256": "8848b6eee14a73da96aaeb41feee656c508cb466ac276d647b3462f1311aa230",
+      "tool_sha256": "13741bd1ca0295d5118ce0c152216472fb7f2b8730f721b053a56f4f0c4f27ab"
+    }
+  }
+}

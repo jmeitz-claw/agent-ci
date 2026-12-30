@@ -192,7 +192,7 @@ add("ledger/summary", ll.summarize_results([ll.analyze_file(os.path.join(fx, n))
 # ---- extra coverage: trace ingest formats, parsers, replay engine, exit codes (appended by harness) ----
 def _extra():
     corpus = []
-    for d in ("/workspace/trace-replay-kit/benchmark-oss/raw/corpus", "/workspace/trace-replay-kit/benchmark-oss/raw/cross"):
+    for d in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "golden", "corpus"), "/workspace/trace-replay-kit/benchmark-oss/raw/corpus", "/workspace/trace-replay-kit/benchmark-oss/raw/cross"):
         corpus += sorted(glob.glob(os.path.join(d, "**", "*"), recursive=True))
     corpus = [p for p in corpus if os.path.isfile(p) and os.path.basename(p) != "MANIFEST.json"][:14]
     inputs = dict(ingest_inputs)
